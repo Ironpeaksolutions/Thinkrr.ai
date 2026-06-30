@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/thinkrr-ai/"
+title = "Thinkrr.ai"
+version = "1.0.0"
+id = "artifacts/thinkrr-ai"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/thinkrr-ai/" ]
+localPort = 20320
+
+[services.development]
+run = "pnpm --filter @workspace/thinkrr-ai run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/thinkrr-ai", "run", "build" ]
+publicDir = "artifacts/thinkrr-ai/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20320"
+BASE_PATH = "/thinkrr-ai/"
