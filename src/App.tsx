@@ -8,6 +8,7 @@ import Agents from "@/pages/agents";
 import AgentNew from "@/pages/agent-new";
 import AgentDetail from "@/pages/agent-detail";
 import PhoneNumbers from "@/pages/phone-numbers";
+import PhoneNumberDetail from "@/pages/phone-number-detail";
 import Calls from "@/pages/calls";
 import CallDetail from "@/pages/call-detail";
 import Embed from "@/pages/embed";
@@ -24,6 +25,7 @@ function Router() {
         <Route path="/agents/new" component={AgentNew} />
         <Route path="/agents/:id" component={AgentDetail} />
         <Route path="/agents" component={Agents} />
+        <Route path="/phone-numbers/:id" component={PhoneNumberDetail} />
         <Route path="/phone-numbers" component={PhoneNumbers} />
         <Route path="/calls/:id" component={CallDetail} />
         <Route path="/calls" component={Calls} />
